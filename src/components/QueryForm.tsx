@@ -44,11 +44,11 @@ export default function QueryForm({
   };
 
   return (
-    <section className="rounded-xl border border-gray-800 bg-gray-900 p-6">
-      <h2 className="mb-4 text-lg font-semibold text-emerald-400">
+    <section className="rounded-xl bg-blush p-6">
+      <h2 className="mb-4 text-lg font-extrabold text-ground">
         Semantic Query
       </h2>
-      <p className="mb-3 text-sm text-gray-500">
+      <p className="mb-3 text-sm text-ground/60">
         Your query text is embedded and compared against every stored vector
         using cosine similarity. Results are ranked by similarity score.
       </p>
@@ -60,12 +60,12 @@ export default function QueryForm({
           onKeyDown={(e) => e.key === "Enter" && handleQuery()}
           placeholder="Search by meaning..."
           disabled={disabled}
-          className="flex-1 rounded-lg border border-gray-700 bg-gray-800 px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-emerald-500 disabled:opacity-50"
+          className="flex-1 rounded-lg border border-black/10 bg-white/30 px-4 py-2.5 text-sm text-ground placeholder-ground/40 outline-none focus:border-ground/30 focus:bg-white/40 disabled:opacity-50"
         />
         <button
           onClick={handleQuery}
           disabled={disabled || !text.trim()}
-          className="rounded-lg bg-emerald-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-emerald-500 disabled:opacity-40"
+          className="rounded-lg bg-ground px-5 py-2.5 text-sm font-medium text-cream hover:bg-ground/80 disabled:opacity-40"
         >
           {busy === "query" ? "Querying..." : "Query"}
         </button>
@@ -73,21 +73,21 @@ export default function QueryForm({
 
       {results.length > 0 && (
         <div className="mt-4 space-y-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-gray-500">
+          <h3 className="text-xs font-semibold uppercase tracking-wider text-ground/50">
             Results
           </h3>
           {results.map((r, i) => (
             <div
               key={r.id}
-              className="flex items-center justify-between rounded-lg border border-gray-800 bg-gray-800/50 px-4 py-2.5"
+              className="flex items-center justify-between rounded-lg bg-white/20 px-4 py-2.5"
             >
               <div className="flex items-baseline gap-3">
-                <span className="text-xs font-mono text-gray-600">
+                <span className="text-xs font-mono text-ground/40">
                   #{i + 1}
                 </span>
-                <span className="text-sm text-gray-200">{r.text}</span>
+                <span className="text-sm text-ground">{r.text}</span>
               </div>
-              <span className="ml-4 shrink-0 rounded-md bg-emerald-500/10 px-2.5 py-1 text-xs font-mono font-semibold text-emerald-400">
+              <span className="ml-4 shrink-0 rounded-md bg-ground/10 px-2.5 py-1 text-xs font-mono font-semibold text-ground">
                 {(r.similarity! * 100).toFixed(1)}%
               </span>
             </div>

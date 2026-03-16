@@ -1,1 +1,36 @@
 @import "tailwindcss";
+
+@theme {
+  --color-ground: #1a1412;
+  --color-card: #2a221e;
+  --color-field: #362d26;
+  --color-edge: #4a3f36;
+  --color-dim: #7a6d63;
+  --color-soft: #9a8d83;
+  --color-pale: #c4b5ab;
+  --color-cream: #f0e6e0;
+
+  --color-rose-accent: #C75F71;
+  --color-rose-hover: #d47a89;
+  --color-rose-deep: #a84d5d;
+
+  --color-blush: #F0B8B8;
+  --color-blush-deep: #d99e9e;
+
+  --color-sage: #A2AE9D;
+  --color-sage-hover: #b5bfb0;
+  --color-sage-deep: #8a9684;
+
+  --color-bark: #54463A;
+  --color-bark-light: #6b5c4f;
+}
+
+::selection {
+  background-color: #c75f7140;
+  color: #f0e6e0;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #4a3f36 #2a221e;
+}

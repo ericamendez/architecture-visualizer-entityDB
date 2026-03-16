@@ -60,8 +60,8 @@ export default function DeleteForm({
   };
 
   return (
-    <section className="rounded-xl border border-gray-800 bg-gray-900 p-6">
-      <h2 className="mb-4 text-lg font-semibold text-rose-400">
+    <section className="rounded-xl bg-sage p-6">
+      <h2 className="mb-4 text-lg font-extrabold text-ground">
         Delete Record
       </h2>
       <div className="flex gap-3">
@@ -72,19 +72,19 @@ export default function DeleteForm({
           onKeyDown={(e) => e.key === "Enter" && handleDelete()}
           placeholder="Record ID (number)"
           disabled={disabled}
-          className="w-40 rounded-lg border border-gray-700 bg-gray-800 px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-rose-500 disabled:opacity-50"
+          className="w-40 rounded-lg border border-black/10 bg-white/20 px-4 py-2.5 text-sm text-ground placeholder-ground/40 outline-none focus:border-ground/30 focus:bg-white/30 disabled:opacity-50"
         />
         <button
           onClick={handleDelete}
           disabled={disabled || !idInput.trim()}
-          className="rounded-lg bg-rose-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-rose-500 disabled:opacity-40"
+          className="rounded-lg bg-rose-accent px-5 py-2.5 text-sm font-medium text-cream hover:bg-rose-hover disabled:opacity-40"
         >
           {busy === "delete" ? "Deleting..." : "Delete"}
         </button>
         <button
           onClick={handleClearAll}
           disabled={disabled}
-          className="rounded-lg border border-rose-800 px-5 py-2.5 text-sm font-medium text-rose-400 hover:bg-rose-950 disabled:opacity-40"
+          className="rounded-lg border border-ground/20 px-5 py-2.5 text-sm font-medium text-ground hover:bg-black/10 disabled:opacity-40"
         >
           {busy === "clear" ? "Clearing..." : "Clear All"}
         </button>

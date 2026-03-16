@@ -21,7 +21,7 @@ const STEPS: Step[] = [
     detail:
       "The user pastes or uploads document text in the browser. The raw content never leaves this device.",
     dataNote: "Full document text — stays in browser memory only",
-    color: "indigo",
+    color: "rose",
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ const STEPS: Step[] = [
     detail:
       "EntityDB runs the Xenova/all-MiniLM-L6-v2 model directly in the browser via WebAssembly. Each text chunk is converted into a 384-dimensional vector embedding.",
     dataNote: "Text → 384-dim vector. All processing happens client-side",
-    color: "indigo",
+    color: "rose",
   },
   {
     id: 3,
@@ -41,7 +41,7 @@ const STEPS: Step[] = [
     detail:
       "The text and its vector embedding are written to IndexedDB, the browser's built-in database. Data persists across page reloads but is scoped to this origin and device.",
     dataNote: "Encrypted at rest by the browser. Never sent to any server",
-    color: "indigo",
+    color: "rose",
   },
   {
     id: 4,
@@ -51,7 +51,7 @@ const STEPS: Step[] = [
     detail:
       "When the user asks a question, EntityDB embeds the query text and computes cosine similarity against all stored vectors locally. Only the top-k most relevant chunks are selected.",
     dataNote: "Semantic search runs entirely in-browser — no network call",
-    color: "amber",
+    color: "blush",
   },
   {
     id: 5,
@@ -61,7 +61,7 @@ const STEPS: Step[] = [
     detail:
       "The client sends only the relevant chunks (not the full document) to your Next.js API route. The route holds your HuggingFace API key in server-side environment variables — the key is never exposed to the client.",
     dataNote: "Only selected chunks leave the browser. API key stays server-side",
-    color: "violet",
+    color: "bark",
   },
   {
     id: 6,
@@ -71,7 +71,7 @@ const STEPS: Step[] = [
     detail:
       "Your fine-tuned LLM receives only the relevant chunks + the user's question. It generates the document breakdown and returns the response. With a dedicated Inference Endpoint, HuggingFace does not retain or train on your data.",
     dataNote: "Stateless — input is processed and discarded. No data stored",
-    color: "emerald",
+    color: "sage",
   },
   {
     id: 7,
@@ -81,7 +81,7 @@ const STEPS: Step[] = [
     detail:
       "The API route forwards the LLM's response back to the browser. The server is stateless — it doesn't log, cache, or persist any of the request data.",
     dataNote: "Pass-through only. Nothing stored on your server",
-    color: "violet",
+    color: "bark",
   },
   {
     id: 8,
@@ -91,61 +91,68 @@ const STEPS: Step[] = [
     detail:
       "The LLM's document breakdown is displayed in the UI. The original document, embeddings, and all sensitive data remain in the browser's IndexedDB throughout the entire flow.",
     dataNote: "Full circle — sensitive data never left the browser",
-    color: "indigo",
+    color: "rose",
   },
 ];
 
 const ZONE_META = {
   client: {
     label: "Browser (Client)",
-    border: "border-indigo-500/30",
-    bg: "bg-indigo-500/5",
-    badge: "bg-indigo-500/20 text-indigo-300",
+    border: "border-bark/30",
+    bg: "bg-bark",
+    badge: "bg-black/20 text-cream",
     icon: "🖥",
     note: "Sensitive data stays here",
   },
   server: {
     label: "Your Server (Next.js)",
-    border: "border-violet-500/30",
-    bg: "bg-violet-500/5",
-    badge: "bg-violet-500/20 text-violet-300",
+    border: "border-bark/30",
+    bg: "bg-bark",
+    badge: "bg-black/20 text-cream",
     icon: "⚡",
     note: "Stateless proxy — no data stored",
   },
   external: {
     label: "External (HuggingFace)",
-    border: "border-emerald-500/30",
-    bg: "bg-emerald-500/5",
-    badge: "bg-emerald-500/20 text-emerald-300",
+    border: "border-bark/30",
+    bg: "bg-bark",
+    badge: "bg-black/20 text-cream",
     icon: "🤗",
     note: "Dedicated endpoint — no data retained",
   },
 };
 
-const COLOR_MAP: Record<string, { dot: string; ring: string; text: string; arrow: string }> = {
-  indigo: {
-    dot: "bg-indigo-400",
-    ring: "ring-indigo-400/30",
-    text: "text-indigo-400",
-    arrow: "border-indigo-500/40",
+const COLOR_MAP: Record<
+  string,
+  { dot: string; dotText: string; ring: string; text: string; arrow: string }
+> = {
+  rose: {
+    dot: "bg-blush",
+    dotText: "text-ground",
+    ring: "ring-blush/40",
+    text: "text-cream/80",
+    arrow: "border-cream/15",
   },
-  amber: {
-    dot: "bg-amber-400",
-    ring: "ring-amber-400/30",
-    text: "text-amber-400",
-    arrow: "border-amber-500/40",
+  blush: {
+    dot: "bg-cream",
+    dotText: "text-ground",
+    ring: "ring-cream/40",
+    text: "text-cream/80",
+    arrow: "border-cream/15",
   },
-  violet: {
-    dot: "bg-violet-400",
-    ring: "ring-violet-400/30",
-    text: "text-violet-400",
-    arrow: "border-violet-500/40",
+  bark: {
+    dot: "bg-bark",
+    dotText: "text-cream",
+    ring: "ring-bark/40",
+    text: "text-cream/80",
+    arrow: "border-cream/15",
   },
-  emerald: {
-    dot: "bg-emerald-400",
-    ring: "ring-emerald-400/30",
-    text: "text-emerald-400",
-    arrow: "border-emerald-500/40",
+  sage: {
+    dot: "bg-sage",
+    dotText: "text-ground",
+    ring: "ring-sage/40",
+    text: "text-cream/80",
+    arrow: "border-cream/15",
   },
 };
 
@@ -175,11 +182,11 @@ export default function DataFlowDiagram() {
   }
 
   return (
-    <section className="rounded-xl border border-gray-800 bg-gray-900 p-6">
-      <h2 className="mb-2 text-lg font-semibold text-gray-300">
+    <section className="rounded-xl bg-rose-accent p-6">
+      <h2 className="mb-2 text-lg font-extrabold text-cream">
         Architecture Data Flow
       </h2>
-      <p className="mb-6 text-sm text-gray-500">
+      <p className="mb-6 text-sm text-cream/60">
         Click any step to see exactly what data moves and where it stays.
         Privacy-sensitive data is highlighted.
       </p>
@@ -189,13 +196,12 @@ export default function DataFlowDiagram() {
           const meta = ZONE_META[group.zone];
           return (
             <div key={gi}>
-              {/* Zone container */}
               <div
                 className={`rounded-lg border ${meta.border} ${meta.bg} p-4`}
               >
                 <div className="mb-3 flex items-center justify-between">
                   <ZoneBadge zone={group.zone} />
-                  <span className="text-xs text-gray-600">{meta.note}</span>
+                  <span className="text-xs text-cream/40">{meta.note}</span>
                 </div>
 
                 <div className="space-y-2">
@@ -205,39 +211,36 @@ export default function DataFlowDiagram() {
 
                     return (
                       <div key={step.id}>
-                        {/* Step row */}
                         <button
                           onClick={() =>
                             setActiveStep(isActive ? null : step.id)
                           }
                           className={`w-full rounded-lg border px-4 py-3 text-left transition-all ${
                             isActive
-                              ? `border-gray-600 bg-gray-800 ring-2 ${colors.ring}`
-                              : "border-gray-800 bg-gray-800/50 hover:border-gray-700 hover:bg-gray-800/80"
+                              ? `border-black/10 bg-white/25 ring-2 ${colors.ring}`
+                              : "border-black/5 bg-white/15 hover:bg-white/20"
                           }`}
                         >
                           <div className="flex items-center gap-3">
-                            {/* Step number */}
                             <div
-                              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${colors.dot} text-xs font-bold text-gray-950`}
+                              className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full ${colors.dot} text-xs font-bold ${colors.dotText}`}
                             >
                               {step.id}
                             </div>
 
                             <div className="min-w-0 flex-1">
                               <div className="flex items-baseline gap-2">
-                                <span className="font-medium text-gray-200">
+                                <span className="font-medium text-cream">
                                   {step.label}
                                 </span>
-                                <span className="truncate text-xs text-gray-600">
+                                <span className="truncate text-xs text-cream/40">
                                   {step.tech}
                                 </span>
                               </div>
                             </div>
 
-                            {/* Expand indicator */}
                             <span
-                              className={`text-xs text-gray-600 transition-transform ${
+                              className={`text-xs text-cream/40 transition-transform ${
                                 isActive ? "rotate-90" : ""
                               }`}
                             >
@@ -246,14 +249,13 @@ export default function DataFlowDiagram() {
                           </div>
                         </button>
 
-                        {/* Expanded detail */}
                         {isActive && (
-                          <div className="ml-10 mt-2 space-y-2 rounded-lg border border-gray-800 bg-gray-950 p-4">
-                            <p className="text-sm leading-relaxed text-gray-300">
+                          <div className="ml-10 mt-2 space-y-2 rounded-lg bg-black/15 p-4">
+                            <p className="text-sm leading-relaxed text-cream/80">
                               {step.detail}
                             </p>
                             <div
-                              className={`flex items-start gap-2 rounded-md bg-gray-900 px-3 py-2 text-xs ${colors.text}`}
+                              className={`flex items-start gap-2 rounded-md bg-black/5 px-3 py-2 text-xs ${colors.text}`}
                             >
                               <span className="mt-0.5 shrink-0">📦</span>
                               <span>{step.dataNote}</span>
@@ -261,7 +263,6 @@ export default function DataFlowDiagram() {
                           </div>
                         )}
 
-                        {/* Arrow between steps within same zone */}
                         {si < group.steps.length - 1 && (
                           <div className="ml-[1.85rem] flex h-4 justify-start">
                             <div
@@ -275,13 +276,12 @@ export default function DataFlowDiagram() {
                 </div>
               </div>
 
-              {/* Arrow between zones */}
               {gi < grouped.length - 1 && (
                 <div className="flex justify-center py-1">
                   <div className="flex flex-col items-center">
-                    <div className="h-3 w-px bg-gray-700" />
-                    <div className="text-gray-600">▼</div>
-                    <div className="rounded-full bg-gray-800 px-3 py-0.5 text-xs text-gray-500">
+                    <div className="h-3 w-px bg-cream/20" />
+                    <div className="text-cream/40">▼</div>
+                    <div className="rounded-full bg-black/15 px-3 py-0.5 text-xs text-cream/60">
                       {gi === 0
                         ? "only relevant chunks sent"
                         : gi === 1 && grouped[gi + 1]?.zone === "external"
@@ -290,7 +290,7 @@ export default function DataFlowDiagram() {
                         ? "LLM response returned"
                         : "response streamed back"}
                     </div>
-                    <div className="h-3 w-px bg-gray-700" />
+                    <div className="h-3 w-px bg-cream/20" />
                   </div>
                 </div>
               )}
@@ -299,31 +299,30 @@ export default function DataFlowDiagram() {
         })}
       </div>
 
-      {/* Privacy summary */}
       <div className="mt-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-lg border border-indigo-500/20 bg-indigo-500/5 p-3">
-          <h4 className="mb-1 text-xs font-semibold uppercase tracking-wider text-indigo-400">
+        <div className="rounded-lg border border-blush/40 bg-black/10 p-3">
+          <h4 className="mb-1 text-xs font-semibold uppercase tracking-wider text-cream/80">
             Client (Browser)
           </h4>
-          <p className="text-xs leading-relaxed text-gray-400">
+          <p className="text-xs leading-relaxed text-cream/60">
             Full document, all embeddings, and IndexedDB storage. Sensitive data
             never leaves this boundary.
           </p>
         </div>
-        <div className="rounded-lg border border-violet-500/20 bg-violet-500/5 p-3">
-          <h4 className="mb-1 text-xs font-semibold uppercase tracking-wider text-violet-400">
+        <div className="rounded-lg border border-bark/40 bg-black/10 p-3">
+          <h4 className="mb-1 text-xs font-semibold uppercase tracking-wider text-cream/80">
             Server (Next.js)
           </h4>
-          <p className="text-xs leading-relaxed text-gray-400">
+          <p className="text-xs leading-relaxed text-cream/60">
             Stateless proxy. Only holds API keys in env vars. Passes chunks to
             HuggingFace and streams responses. No persistence.
           </p>
         </div>
-        <div className="rounded-lg border border-emerald-500/20 bg-emerald-500/5 p-3">
-          <h4 className="mb-1 text-xs font-semibold uppercase tracking-wider text-emerald-400">
+        <div className="rounded-lg border border-sage/40 bg-black/10 p-3">
+          <h4 className="mb-1 text-xs font-semibold uppercase tracking-wider text-cream/80">
             External (HuggingFace)
           </h4>
-          <p className="text-xs leading-relaxed text-gray-400">
+          <p className="text-xs leading-relaxed text-cream/60">
             Dedicated Inference Endpoint. Receives only relevant chunks,
             processes them, returns response. No data retained.
           </p>

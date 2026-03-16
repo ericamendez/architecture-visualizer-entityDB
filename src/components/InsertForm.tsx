@@ -83,11 +83,11 @@ export default function InsertForm({
   };
 
   return (
-    <section className="rounded-xl border border-gray-800 bg-gray-900 p-6">
-      <h2 className="mb-4 text-lg font-semibold text-indigo-400">
+    <section className="rounded-xl bg-rose-accent p-6">
+      <h2 className="mb-4 text-lg font-extrabold text-cream">
         Insert Text
       </h2>
-      <p className="mb-3 text-sm text-gray-500">
+      <p className="mb-3 text-sm text-cream/60">
         EntityDB generates a vector embedding from your text using the
         Xenova/all-MiniLM-L6-v2 model, then stores it in IndexedDB.
       </p>
@@ -99,12 +99,12 @@ export default function InsertForm({
           onKeyDown={(e) => e.key === "Enter" && handleInsert()}
           placeholder="Type any sentence..."
           disabled={disabled}
-          className="flex-1 rounded-lg border border-gray-700 bg-gray-800 px-4 py-2.5 text-sm text-white placeholder-gray-500 outline-none focus:border-indigo-500 disabled:opacity-50"
+          className="flex-1 rounded-lg border border-black/10 bg-white/20 px-4 py-2.5 text-sm text-black placeholder-cream/40 outline-none focus:border-cream/30 focus:bg-white/30 disabled:opacity-50"
         />
         <button
           onClick={handleInsert}
           disabled={disabled || !text.trim()}
-          className="rounded-lg bg-indigo-600 px-5 py-2.5 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-40"
+          className="rounded-lg bg-ground px-5 py-2.5 text-sm font-medium text-cream hover:bg-ground/80 disabled:opacity-40"
         >
           {busy === "insert" ? "Inserting..." : "Insert"}
         </button>
@@ -112,7 +112,7 @@ export default function InsertForm({
       <button
         onClick={handleBulkInsert}
         disabled={disabled}
-        className="mt-3 w-full rounded-lg border border-gray-700 px-4 py-2 text-sm text-gray-300 hover:border-indigo-500 hover:text-white disabled:opacity-40"
+        className="mt-3 w-full rounded-lg border border-cream/20 px-4 py-2 text-sm text-cream hover:bg-black/10 disabled:opacity-40"
       >
         {busy === "bulk" ? "Inserting samples..." : "Load 10 sample records"}
       </button>
